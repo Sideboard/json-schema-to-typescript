@@ -206,20 +206,12 @@ export function toSafeString(string: string) {
 }
 
 export function generateName(from: string, usedNames: Set<string>) {
-  let name = toSafeString(from)
-  if (!name) {
-    name = 'NoName'
-  }
+  const baseName = toSafeString(from) || 'NoName'
 
-  // increment counter until we find a free name
-  if (usedNames.has(name)) {
-    let counter = 1
-    let nameWithCounter = `${name}${counter}`
-    while (usedNames.has(nameWithCounter)) {
-      nameWithCounter = `${name}${counter}`
-      counter++
-    }
-    name = nameWithCounter
+  let name = baseName
+  let counter = 1
+  while (usedNames.has(name)) {
+    name = `${baseName}${counter++}`
   }
 
   usedNames.add(name)

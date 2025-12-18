@@ -1,6 +1,12 @@
 # Changelog
 
-*Note: This is a partial changelog, covering significant & breaking changes. For a full list of changes, please consult the [commit log](https://github.com/bcherny/json-schema-to-typescript/commits).
+*Note: This fork contains the original project with updated dependencies. For the original project's history, see [bcherny/json-schema-to-typescript](https://github.com/bcherny/json-schema-to-typescript).*
+
+## 16.0.0
+
+- 🔧 Updated dependencies to resolve deprecation warnings
+- ⚠️ Migrated from `.eslintrc` to `eslint.config.mjs`
+- 💥 Removed browser bundle support (`browserify`)
 
 ## 15.0.0
 

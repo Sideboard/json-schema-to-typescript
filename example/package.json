@@ -1,6 +1,6 @@
 {
   "name": "json-schema-to-typescript-example",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "",
   "main": "index.js",
   "typings": "index.d.ts",
@@ -9,18 +9,21 @@
     "clean": "rm -f index.js index.d.ts person.d.ts"
   },
   "dependencies": {
-    "@types/node": "^13.13.4",
-    "typescript": "3.8.3",
-    "json-schema-to-typescript": "9.0.0"
+    "@types/node": "^20.19.27",
+    "json-schema-to-typescript": "file:..",
+    "typescript": "^5.9.3"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/bcherny/json-schema-to-typescript.git"
+    "url": "git+https://github.com/Sideboard/json-schema-to-typescript.git"
   },
   "author": "Boris Cherny <boris@performancejs.com> (http://performancejs.com/)",
+  "contributors": [
+    "Sascha Klawohn <sascha.klawohn@physik.hu-berlin.de>"
+  ],
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/bcherny/json-schema-to-typescript/issues"
+    "url": "https://github.com/Sideboard/json-schema-to-typescript/issues"
   },
-  "homepage": "https://github.com/bcherny/json-schema-to-typescript#readme"
+  "homepage": "https://github.com/Sideboard/json-schema-to-typescript#readme"
 }

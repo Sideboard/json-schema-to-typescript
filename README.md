@@ -1,15 +1,16 @@
-# json-schema-to-typescript [![Build Status][build]](https://github.com/bcherny/json-schema-to-typescript/actions?query=branch%3Amaster+workflow%3ACI) [![npm]](https://www.npmjs.com/package/json-schema-to-typescript) [![mit]](https://opensource.org/licenses/MIT) ![node]
-
-[build]: https://img.shields.io/github/actions/workflow/status/bcherny/json-schema-to-typescript/ci.yml?style=flat-square
-[npm]: https://img.shields.io/npm/v/json-schema-to-typescript.svg?style=flat-square
-[mit]: https://img.shields.io/npm/l/json-schema-to-typescript.svg?style=flat-square
-[node]: https://img.shields.io/badge/Node.js-16+-417e37?style=flat-square
+# json-schema-to-typescript [![mit]](https://opensource.org/licenses/MIT) ![node]
 
 > Compile JSON Schema to TypeScript typings.
 
-## Example
+## 🔧 Fork Notice
 
-Check out the [live demo](https://borischerny.com/json-schema-to-typescript-browser/).
+This is a fork of the original [json-schema-to-typescript](https://github.com/bcherny/json-schema-to-typescript) with the following updates:
+
+- Updated dependencies to remove deprecation warnings
+- Removed browser bundle support (`browserify`)
+- Replaced `.eslintrc` with `.eslint.config.mjs`
+
+## Example
 
 Input:
 
@@ -53,10 +54,14 @@ export interface ExampleSchema {
 }
 ```
 
+## Requirements
+
+- Node.js >= 16.0.0
+
 ## Installation
 
 ```sh
-npm install json-schema-to-typescript
+npm install github:Sideboard/json-schema-to-typescript
 ```
 
 ## Usage
@@ -69,13 +74,13 @@ First make the CLI available using one of the following options:
 
 ```sh
 # install locally, then use `npx json2ts`
-npm install json-schema-to-typescript
+npm install github:Sideboard/json-schema-to-typescript
 
 # or install globally, then use `json2ts`
-npm install json-schema-to-typescript --global
+npm install github:Sideboard/json-schema-to-typescript --global
 
-# or install to npm cache, then use `npx --package=json-schema-to-typescript json2ts`
-# (you don't need to run an install command first)
+# or use directly with npx (no install needed)
+npx github:Sideboard/json-schema-to-typescript json2ts
 ```
 
 Then, use the CLI to convert JSON files to TypeScript typings:
@@ -124,8 +129,6 @@ compile(mySchema, 'MySchema')
   .then(ts => ...)
 ```
 
-See [server demo](example) and [browser demo](https://github.com/bcherny/json-schema-to-typescript-browser) for full examples.
-
 ## Options
 
 `compileFromFile` and `compile` accept options as their last argument (all keys are optional):
@@ -153,45 +156,6 @@ See [server demo](example) and [browser demo](https://github.com/bcherny/json-sc
 ```sh
 $ npm test
 ```
-
-## Features
-
-- [x] `title` => `interface`
-- [x] Primitive types:
-  - [x] array
-  - [x] homogeneous array
-  - [x] boolean
-  - [x] integer
-  - [x] number
-  - [x] null
-  - [x] object
-  - [x] string
-  - [x] homogeneous enum
-  - [x] heterogeneous enum
-- [x] Non/extensible interfaces
-- [ ] Custom JSON-schema extensions
-- [x] Nested properties
-- [x] Schema definitions
-- [x] [Schema references](http://json-schema.org/latest/json-schema-core.html#rfc.section.7.2.2)
-- [x] Local (filesystem) schema references
-- [x] External (network) schema references
-- [x] Add support for running in browser
-- [x] default interface name
-- [x] infer unnamed interface name from filename
-- [x] `deprecated`
-- [x] `allOf` ("intersection")
-- [x] `anyOf` ("union")
-- [x] `oneOf` (treated like `anyOf`)
-- [x] `maxItems` ([eg](https://github.com/tdegrunt/jsonschema/blob/67c0e27ce9542efde0bf43dc1b2a95dd87df43c3/examples/all.js#L166))
-- [x] `minItems` ([eg](https://github.com/tdegrunt/jsonschema/blob/67c0e27ce9542efde0bf43dc1b2a95dd87df43c3/examples/all.js#L165))
-- [x] `additionalProperties` of type
-- [x] `patternProperties` (partial support)
-- [x] [`extends`](https://github.com/json-schema/json-schema/wiki/Extends/014e3cd8692250baad70c361dd81f6119ad0f696)
-- [x] `required` properties on objects ([eg](https://github.com/tdegrunt/jsonschema/blob/67c0e27ce9542efde0bf43dc1b2a95dd87df43c3/examples/all.js#L130))
-- [ ] `validateRequired` ([eg](https://github.com/tdegrunt/jsonschema/blob/67c0e27ce9542efde0bf43dc1b2a95dd87df43c3/examples/all.js#L124))
-- [x] literal objects in enum ([eg](https://github.com/tdegrunt/jsonschema/blob/67c0e27ce9542efde0bf43dc1b2a95dd87df43c3/examples/all.js#L236))
-- [x] referencing schema by id ([eg](https://github.com/tdegrunt/jsonschema/blob/67c0e27ce9542efde0bf43dc1b2a95dd87df43c3/examples/all.js#L331))
-- [x] custom typescript types via `tsType`
 
 ## Custom schema properties:
 
@@ -226,17 +190,3 @@ Prettier is known to run slowly on really big files. To skip formatting and impr
 - JSON-schema test suite: https://github.com/json-schema/JSON-Schema-Test-Suite/blob/node
 - TypeScript spec: https://github.com/Microsoft/TypeScript/blob/master/doc/spec.md
 
-## Who uses JSON-Schema-to-TypeScript?
-
-- [Alibaba](https://github.com/alibaba/lowcode-engine)
-- [Amazon](https://github.com/aws/aws-toolkit-vscode), [AWSLabs](https://github.com/awslabs/cdk8s)
-- [Expo](https://github.com/expo/expo)
-- [FormatJS](https://github.com/formatjs/formatjs)
-- [Microsoft](https://github.com/microsoft/mixed-reality-extension-sdk)
-- [Mozilla](https://github.com/mdn/browser-compat-data)
-- [Nx](https://github.com/nrwl/nx)
-- [RStudio](https://github.com/rstudio/rstudio)
-- [Sourcegraph](https://github.com/sourcegraph/sourcegraph)
-- [Stryker](https://github.com/stryker-mutator/stryker)
-- [Webpack](https://github.com/webpack/webpack)
-- [See more](https://github.com/bcherny/json-schema-to-typescript/network/dependents?package_id=UGFja2FnZS0xNjUxOTM5Mg%3D%3D)
